@@ -1,0 +1,7 @@
+{
+  "name": "SwiftRide",
+  "description": "A comprehensive car and bike cab booking platform for seamless urban mobility.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

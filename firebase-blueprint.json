@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "driver", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Cab or Bike ride request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "type": { "type": "string", "enum": ["car", "bike"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "ongoing", "completed", "cancelled"] },
+        "pickup": { "type": "string" },
+        "destination": { "type": "string" },
+        "pickupLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "destinationLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "fare": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "driverLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "passengerRated": { "type": "boolean" },
+        "driverRated": { "type": "boolean" },
+        "cancellationReason": { "type": "string" }
+      },
+      "required": ["userId", "type", "status", "pickup", "destination"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User or Driver review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "rideId": { "type": "string" },
+        "fromId": { "type": "string" },
+        "toId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "type": { "type": "string", "enum": ["passenger_to_driver", "driver_to_passenger"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "fromId", "toId", "rating", "type"]
+    },
+    "CommuteSubscription": {
+      "title": "CommuteSubscription",
+      "description": "Monthly recurring commute subscription",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "pickup": { "type": "string" },
+        "destination": { "type": "string" },
+        "pickupTime": { "type": "string" },
+        "dropTime": { "type": "string" },
+        "daysPerMonth": { "type": "integer" },
+        "startDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "price": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pickup", "destination", "pickupTime", "daysPerMonth", "status", "price"]
+    },
+    "Tutorial": {
+      "title": "Tutorial",
+      "description": "AI-generated tutorial video metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "category": { "type": "string" },
+        "isAi": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "videoUrl", "isAi"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "Cab and bike ride requests"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Ride reviews"
+    },
+    "/commuteSubscriptions/{subscriptionId}": {
+      "schema": "CommuteSubscription",
+      "description": "Monthly recurring commute subscriptions"
+    },
+    "/tutorials/{tutorialId}": {
+      "schema": "Tutorial",
+      "description": "AI-generated tutorial videos"
+    }
+  }
+}
